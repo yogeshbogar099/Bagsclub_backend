@@ -1,0 +1,16 @@
+const mongoose = require('mongoose');
+
+const connectDB = async () => {
+  try {
+    console.log('Attempting to connect to MongoDB at ' + process.env.MONGO_URI);
+    const conn = await mongoose.connect(process.env.MONGO_URI, {
+        serverSelectionTimeoutMS: 5000 // Timeout after 5s instead of 30s
+    });
+    console.log(`MongoDB Connected: ${conn.connection.host}`);
+  } catch (error) {
+    console.error(`Error Connecting to MongoDB: ${error.message}`);
+    // Do not exit, just log
+  }
+};
+
+module.exports = connectDB;
